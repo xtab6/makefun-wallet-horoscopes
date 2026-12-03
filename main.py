@@ -20,6 +20,11 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Verify what landed: exactly the line, nothing more, nothing less.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt must hold exactly the horoscope line"
+    assert 1 <= len(written.split()) <= 20, "line must be at most 20 words"
 
 
 if __name__ == "__main__":
